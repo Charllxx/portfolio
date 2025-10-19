@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog CMS Developer | Oluwole Charles Peter</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background-color: #0a192f; color: #ccd6f6; }
+    .text-emerald-400 { color: #10b981; }
+    .bg-emerald-500 { background-color: #059669; }
+    .bg-emerald-600:hover { background-color: #047857; }
+    .border-emerald-500 { border-color: #059669; }
+    .hover\:text-emerald-400:hover { color: #10b981; }
+    .hover\:bg-emerald-500:hover { background-color: #059669; }
+    .hover\:text-black:hover { color: #000; }
+    .hover\:border-emerald-400:hover { border-color: #10b981; }
+    .hover\:shadow-emerald-500\/20:hover { box-shadow: 0 0 10px rgba(5,150,105,0.2); }
+    
+    /* Glassmorphic Navigation */
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Image fallback styling */
+    .project-image {
+      width: 100%;
+      height: 12rem;
+      object-fit: cover;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    }
+    
+    /* For Sale Tag */
+    .sale-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Navigation -->
+<nav class="glass-nav fixed top-0 left-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors duration-300">Charles Peter</a>
+    <ul class="flex space-x-8">
+      <li><a href="index.html" class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Home</a></li>
+      <li><a href="#projects" class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Projects</a></li>
+      <li><a href="#workflow" class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Workflow</a></li>
+      <li><a href="#contact" class="text-gray-300 hover:text-emerald-400 transition-colors duration-300">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="pt-32 pb-20 px-6 sm:px-10 md:px-24">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+    <div class="md:w-1/2">
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6 text-white">
+        Blog CMS <span class="text-emerald-400">Developer</span>
+      </h1>
+      <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+        I create powerful, user-friendly content management systems to help bloggers and writers publish, manage, and grow their digital presence efficiently.
+      </p>
+      <div class="flex space-x-4">
+        <a href="#projects" class="bg-emerald-500 hover:bg-emerald-600 text-black font-semibold px-6 py-3 rounded-lg transition-colors duration-300">View Projects</a>
+        <a href="#contact" class="border-2 border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-black font-semibold px-6 py-3 rounded-lg transition-colors duration-300">Hire Me</a>
+      </div>
+    </div>
+    <div class="md:w-1/2 mt-10 md:mt-0">
+      <img src="contextflow.png" alt="Blog CMS Dashboard" class="rounded-xl shadow-2xl border-4 border-emerald-500/30 w-full"/>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-16 px-6 sm:px-10 md:px-24 bg-gray-900/50">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl sm:text-4xl font-bold mb-12 text-center text-white">
+      Featured <span class="text-emerald-400">CMS Projects</span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Project 1 - Neighborlytic -->
+      <a href="https://neighborlytic.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="neighborlytic.png" 
+               alt="Neighborlytic Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Neighborlytic'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Neighborlytic</h3>
+          <p class="text-gray-400 text-sm mb-4">Community analytics platform with modern dashboard and data visualization features.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 2 - Bee Glam -->
+      <a href="https://bee-glam.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="bee-glam.png" 
+               alt="Bee Glam Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Bee+Glam'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Bee Glam</h3>
+          <p class="text-gray-400 text-sm mb-4">Beauty and cosmetics e-commerce platform with elegant product showcases.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 3 - Urban Leash -->
+      <a href="https://urban-leash.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="urban-leash.png" 
+               alt="Urban Leash Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Urban+Leash'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Urban Leash</h3>
+          <p class="text-gray-400 text-sm mb-4">Pet services platform with booking system and service catalog management.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 4 - Dr Woods -->
+      <a href="https://dr-woods.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="dr-woods.png" 
+               alt="Dr Woods Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Dr+Woods'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Dr Woods</h3>
+          <p class="text-gray-400 text-sm mb-4">Healthcare professional website with appointment scheduling and service information.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 5 - Contextflow -->
+      <a href="https://contextflow.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="contextflow.png" 
+               alt="Contextflow Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Contextflow'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Contextflow</h3>
+          <p class="text-gray-400 text-sm mb-4">Data processing platform with workflow automation and analytics dashboard.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 6 - Momentum Partners -->
+      <a href="https://momentum-partners.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="momentum-partners.png" 
+               alt="Momentum Partners Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Momentum+Partners'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Momentum Partners</h3>
+          <p class="text-gray-400 text-sm mb-4">Business consulting firm website with service portfolio and team showcase.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 7 - Atlas Horizon -->
+      <a href="https://atlas-honrizon.webflow.io" target="_blank" class="block bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2 group">
+        <div class="relative overflow-hidden">
+          <!-- Sale Tag -->
+          <div class="sale-tag">For Sale</div>
+          
+          <img src="atlas-honrizon.png" 
+               alt="Atlas Horizon Webflow Site" 
+               class="project-image group-hover:scale-105 transition-transform duration-500"
+               onerror="this.src='https://via.placeholder.com/800x450/1e293b/ccd6f6?text=Atlas+Horizon'"/>
+          <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-10 transition-all duration-300"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-400 transition-colors">Atlas Horizon</h3>
+          <p class="text-gray-400 text-sm mb-4">Travel and exploration platform with destination guides and booking features.</p>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-400 font-medium">Webflow Project</span>
+            <span class="text-xs text-gray-500">Click to visit</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Workflow Section -->
+<section id="workflow" class="py-16 px-6 sm:px-10 md:px-24 bg-gray-900/50">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Development <span class="text-emerald-400">Process</span></h2>
+    <p class="text-gray-400 max-w-2xl mx-auto mb-12">From ideation to deployment, I craft CMS solutions tailored for bloggers and content creators.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Step 1 -->
+      <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 hover:border-emerald-400 transition-transform hover:-translate-y-2">
+        <div class="w-14 h-14 bg-emerald-400/10 rounded-lg flex items-center justify-center mb-6 text-2xl">📝</div>
+        <h3 class="text-xl font-semibold text-white mb-3">Requirement Gathering</h3>
+        <p class="text-gray-400">Understand blogger needs and design content workflows optimized for ease and scalability.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 hover:border-emerald-400 transition-transform hover:-translate-y-2">
+        <div class="w-14 h-14 bg-emerald-400/10 rounded-lg flex items-center justify-center mb-6 text-2xl">💻</div>
+        <h3 class="text-xl font-semibold text-white mb-3">Development</h3>
+        <p class="text-gray-400">Build intuitive UI, REST/GraphQL APIs, and reliable databases using modern CMS architectures.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 hover:border-emerald-400 transition-transform hover:-translate-y-2">
+        <div class="w-14 h-14 bg-emerald-400/10 rounded-lg flex items-center justify-center mb-6 text-2xl">🚀</div>
+        <h3 class="text-xl font-semibold text-white mb-3">Testing & Deployment</h3>
+        <p class="text-gray-400">Comprehensive testing and deployment to cloud platforms ensuring smooth publishing experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-16 px-6 sm:px-10 md:px-24 bg-gray-900/50">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-8">Get In <span class="text-emerald-400">Touch</span></h2>
+    <p class="text-gray-400 mb-12">Interested in building a custom CMS or blogging platform? Let's connect.</p>
+    <a href="mailto:peteroluwolecharles@gmail.com" class="inline-block bg-emerald-500 hover:bg-emerald-600 text-black font-semibold px-8 py-4 rounded-lg transition-colors duration-300">
+      Contact Me
+    </a>
+  </div>
+</section>
+
+<script>
+  // Image loading troubleshooting
+  document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('img[src$=".png"]');
+    
+    images.forEach(img => {
+      // Check if image loaded successfully
+      img.addEventListener('error', function() {
+        console.log('Failed to load image:', this.src);
+        // You can add additional fallback logic here
+      });
+      
+      img.addEventListener('load', function() {
+        console.log('Successfully loaded image:', this.src);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
